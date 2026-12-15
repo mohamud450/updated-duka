@@ -1,0 +1,6 @@
+{
+  "name": "DukaCalc",
+  "description": "Smart offline business calculator for Kenyan shopkeepers: Normal, VAT, Profit, Mark-up, Discount, M-Pesa Fees, and Customer Change in KES.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
