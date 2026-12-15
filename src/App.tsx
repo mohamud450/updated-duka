@@ -104,7 +104,11 @@ export default function App() {
   };
 
   const handleNavigate = (section: SectionId) => {
-    if (editingRecord && section !== editingRecord.type) {
+    if (
+      editingRecord &&
+      section !== editingRecord.type &&
+      !(section === 'guide' && (editingRecord.type === 'unit_cost' || editingRecord.type === 'break_even'))
+    ) {
       setEditingRecord(null);
     }
     setActiveSection(section);
@@ -138,7 +142,11 @@ export default function App() {
 
   const handleEditFromHistory = (record: CalculationRecord) => {
     setEditingRecord(record);
-    setActiveSection(record.type);
+    if (record.type === 'unit_cost' || record.type === 'break_even') {
+      setActiveSection('guide');
+    } else {
+      setActiveSection(record.type);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -355,7 +363,15 @@ export default function App() {
               />
             )}
 
-            {activeSection === 'guide' && <BusinessGuideView t={t} settings={settings} />}
+            {activeSection === 'guide' && (
+              <BusinessGuideView
+                t={t}
+                settings={settings}
+                editingRecord={editingRecord}
+                onSaveRecord={handleSaveCalculation}
+                onCancelEdit={() => setEditingRecord(null)}
+              />
+            )}
 
             {activeSection === 'history' && (
               <HistoryView

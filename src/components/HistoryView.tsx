@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Clock, Edit3, History as HistoryIcon, Search, Trash2 } from 'lucide-react';
+import { Clock, Download, Edit3, History as HistoryIcon, Search, Trash2 } from 'lucide-react';
 import type { CalculationRecord, CalculatorType } from '../engine/types';
 import type { TranslationBundle } from '../i18n/translations';
 import { ConfirmModal } from './ConfirmModal';
@@ -23,6 +23,8 @@ const FILTER_TYPES: Array<'all' | CalculatorType> = [
   'mpesa',
   'change',
   'fx',
+  'unit_cost',
+  'break_even',
 ];
 
 export const HistoryView: React.FC<HistoryViewProps> = ({
@@ -71,14 +73,46 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
         </div>
 
         {records.length > 0 && (
-          <button
-            type="button"
-            onClick={() => setConfirmClearAll(true)}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[#E6B8B8] bg-[#FCEAEA] px-4 py-2 text-xs font-bold text-[#9E1C1C] transition-colors hover:bg-[#F8D7D7] dark:border-[#6A2B2B] dark:bg-[#3A1717] dark:text-[#F58B8B]"
-          >
-            <Trash2 className="h-4 w-4" aria-hidden="true" />
-            <span>{t.history.clearAll}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                const esc = (v: string) => `"${v.replace(/"/g, '""')}"`;
+                const header = ['ID', 'Type', 'Summary', 'Inputs', 'Outputs', 'Revised', 'UpdatedAt'].join(',');
+                const rows = records.map((r) =>
+                  [
+                    esc(r.id),
+                    esc(t.nav[r.type]),
+                    esc(r.summary),
+                    esc(JSON.stringify(r.inputs)),
+                    esc(JSON.stringify(r.outputs)),
+                    esc(r.isRevised ? 'Yes' : 'No'),
+                    esc(r.updatedAt),
+                  ].join(',')
+                );
+                const csv = '\uFEFF' + [header, ...rows].join('\n');
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `dukacalc-history-${new Date().toISOString().slice(0, 10)}.csv`;
+                a.click();
+                URL.revokeObjectURL(url);
+              }}
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[#D4DFD7] bg-white px-4 py-2 text-xs font-bold text-[#0B4F35] transition-colors hover:bg-[#F1F5F2] dark:border-[#243E32] dark:bg-[#162D23] dark:text-[#6EE7B7]"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span>{t.history.exportCsv}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmClearAll(true)}
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[#E6B8B8] bg-[#FCEAEA] px-4 py-2 text-xs font-bold text-[#9E1C1C] transition-colors hover:bg-[#F8D7D7] dark:border-[#6A2B2B] dark:bg-[#3A1717] dark:text-[#F58B8B]"
+            >
+              <Trash2 className="h-4 w-4" aria-hidden="true" />
+              <span>{t.history.clearAll}</span>
+            </button>
+          </div>
         )}
       </div>
 

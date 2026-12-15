@@ -25,7 +25,7 @@ interface HomeDashboardProps {
 }
 
 const TOOL_CARDS: Array<{
-  id: CalculatorType;
+  id: Exclude<CalculatorType, 'unit_cost' | 'break_even'>;
   icon: React.ComponentType<{ className?: string }>;
   accent: string;
 }> = [

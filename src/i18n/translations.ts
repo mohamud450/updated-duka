@@ -11,7 +11,7 @@ export interface TranslationBundle {
   installIosTitle: string;
   installIosBody: string;
   close: string;
-  nav: Record<SectionId, string>;
+  nav: Record<SectionId | CalculatorType, string>;
   navShort: {
     home: string;
     calc: string;
@@ -128,6 +128,7 @@ export interface TranslationBundle {
     hideTariffTable: string;
     bandRange: string;
     bandFee: string;
+    paybillBouquetNote: string;
   };
   change: {
     title: string;
@@ -199,6 +200,7 @@ export interface TranslationBundle {
     deleteConfirmTitle: string;
     deleteConfirmBody: string;
     editAndRecalculate: string;
+    exportCsv: string;
     revisionHistory: string;
     originalEntry: string;
     revisedEntry: string;
@@ -259,6 +261,8 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       mpesa: 'M-Pesa Fee Estimator',
       change: 'Change Calculator',
       fx: 'USD ↔ KES Exchange',
+      unit_cost: 'Wholesale Unit Cost',
+      break_even: 'Break-Even Calculator',
       guide: 'Business Math Guide',
       history: 'Calculation History',
       settings: 'Settings',
@@ -315,6 +319,8 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         mpesa: 'Verified Send, Agent Withdrawal, Till & Pochi fee estimates',
         change: 'Instant customer change, shortfall alert & note breakdown',
         fx: 'Updated USD to KES converter with offline saved rate & live refresh',
+        unit_cost: 'Calculate landed cost per piece from wholesale cartons + transport',
+        break_even: 'Find how many units cover rent, power & staff wages',
       },
     },
     normal: {
@@ -381,6 +387,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         withdraw_agent: 'Withdraw at M-Pesa Agent',
         buy_goods_till: 'Buy Goods Till (Merchant Fee)',
         pochi_la_biashara: 'Pochi la Biashara (Customer Send)',
+        paybill_customer: 'Paybill (Customer Bouquet)',
       },
       estimatedFee: 'Estimated M-Pesa Fee',
       totalToSend: 'Total Amount Needed (Amount + Fee)',
@@ -394,6 +401,8 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       hideTariffTable: 'Hide Tariff Bands',
       bandRange: 'Range (KES)',
       bandFee: 'Fee (KES)',
+      paybillBouquetNote:
+        'Shows Customer-Pays Paybill bands. Business Bouquet Paybills charge KES 0 to customers; Mgao splits the fee.',
     },
     change: {
       title: 'Change Calculator',
@@ -499,6 +508,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       deleteConfirmTitle: 'Delete this calculation?',
       deleteConfirmBody: 'This entry and its revision trail will be removed from local storage.',
       editAndRecalculate: 'Edit & Recalculate',
+      exportCsv: 'Export CSV',
       revisionHistory: 'Revision Trail',
       originalEntry: 'Original Record',
       revisedEntry: 'Revised',
@@ -572,6 +582,8 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       mpesa: 'Makadirio ya Ada ya M-Pesa',
       change: 'Kikokotoo cha Chenji',
       fx: 'Kubadilisha USD ↔ KES',
+      unit_cost: 'Gharama ya Kitu Kimoja',
+      break_even: 'Kikokotoo cha Break-Even',
       guide: 'Mwongozo wa Hesabu za Biashara',
       history: 'Historia ya Mahesabu',
       settings: 'Mipangilio',
@@ -628,6 +640,8 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         mpesa: 'Makadirio ya ada za Kutuma, Kutoa kwa Wakala, Till na Pochi',
         change: 'Chenji ya papo hapo, tahadhari ya upungufu na noti',
         fx: 'Kiwango kipya cha Dola (USD) kwenda Shilingi (KES)',
+        unit_cost: 'Kokotoa gharama ya kitu kimoja kutoka katoni ya jumla na usafiri',
+        break_even: 'Jua idadi ya bidhaa zinazofidia kodi, umeme na mishahara',
       },
     },
     normal: {
@@ -694,6 +708,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         withdraw_agent: 'Toa Pesa kwa Wakala wa M-Pesa',
         buy_goods_till: 'Lipa na M-Pesa Till (Ada ya Mfanyabiashara)',
         pochi_la_biashara: 'Pochi la Biashara (Mteja Akituma)',
+        paybill_customer: 'Paybill (Ada kwa Mteja)',
       },
       estimatedFee: 'Makadirio ya Ada ya M-Pesa',
       totalToSend: 'Jumla Inayohitajika (Kiasi + Ada)',
@@ -707,6 +722,8 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       hideTariffTable: 'Ficha Jedwali la Ada',
       bandRange: 'Kiasi (KES)',
       bandFee: 'Ada (KES)',
+      paybillBouquetNote:
+        'Inaonyesha viwango vya Paybill vinavyolipwa na mteja. Business Bouquet haina ada kwa mteja; Mgao hugawanya ada.',
     },
     change: {
       title: 'Kikokotoo cha Chenji',
@@ -812,6 +829,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       deleteConfirmTitle: 'Futa hesabu hii?',
       deleteConfirmBody: 'Rekodi hii na historia yake ya marekebisho zitaondolewa.',
       editAndRecalculate: 'Hariri & Kokotoa Upya',
+      exportCsv: 'Pakua CSV',
       revisionHistory: 'Historia ya Marekebisho',
       originalEntry: 'Rekodi ya Awali',
       revisedEntry: 'Imerekebishwa',

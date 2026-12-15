@@ -81,6 +81,29 @@ export const DEFAULT_MPESA_TARIFFS: Record<MpesaTransactionType, MpesaTariffSche
       { min: 5001, max: 250000, fee: 50 },
     ],
   },
+  paybill_customer: {
+    id: 'paybill_customer',
+    source: 'Safaricom Official M-Pesa Paybill Tariff (Customer Bouquet · Business Bouquet is KES 0)',
+    effectiveDate: '2026-08-07 (Active Standard Customer-Pays Paybill Bands)',
+    minTransaction: 1,
+    maxTransaction: 250000,
+    feeBearer: 'customer',
+    bands: [
+      { min: 1, max: 49, fee: 0 },
+      { min: 50, max: 100, fee: 0 },
+      { min: 101, max: 500, fee: 7 },
+      { min: 501, max: 1000, fee: 13 },
+      { min: 1001, max: 1500, fee: 23 },
+      { min: 1501, max: 2500, fee: 33 },
+      { min: 2501, max: 3500, fee: 53 },
+      { min: 3501, max: 5000, fee: 57 },
+      { min: 5001, max: 7500, fee: 78 },
+      { min: 7501, max: 10000, fee: 90 },
+      { min: 10001, max: 15000, fee: 100 },
+      { min: 15001, max: 20000, fee: 105 },
+      { min: 20001, max: 250000, fee: 108 },
+    ],
+  },
 };
 
 export function validateTariffBands(bands: MpesaBand[]): string | null {

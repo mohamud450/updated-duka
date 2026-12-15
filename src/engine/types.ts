@@ -6,9 +6,23 @@ export type CalculatorType =
   | 'discount'
   | 'mpesa'
   | 'change'
-  | 'fx';
+  | 'fx'
+  | 'unit_cost'
+  | 'break_even';
 
-export type SectionId = 'dashboard' | CalculatorType | 'guide' | 'history' | 'settings';
+export type SectionId =
+  | 'dashboard'
+  | 'normal'
+  | 'vat'
+  | 'profit'
+  | 'markup'
+  | 'discount'
+  | 'mpesa'
+  | 'change'
+  | 'fx'
+  | 'guide'
+  | 'history'
+  | 'settings';
 
 export type Language = 'en' | 'sw';
 
@@ -18,7 +32,8 @@ export type MpesaTransactionType =
   | 'send_money'
   | 'withdraw_agent'
   | 'buy_goods_till'
-  | 'pochi_la_biashara';
+  | 'pochi_la_biashara'
+  | 'paybill_customer';
 
 export interface MpesaBand {
   min: number;

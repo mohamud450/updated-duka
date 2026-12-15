@@ -151,6 +151,14 @@ function runTests() {
   assert.equal(mpTillCap.ok, true);
   if (mpTillCap.ok) assert.equal(mpTillCap.data.fee.toFixed(2), '200.00'); // 0.55% = 550, capped at 200
 
+  const mpPaybill = calculateMpesaFee({
+    amount: '2500',
+    transactionType: 'paybill_customer',
+    tariffs: DEFAULT_MPESA_TARIFFS,
+  });
+  assert.equal(mpPaybill.ok, true);
+  if (mpPaybill.ok) assert.equal(mpPaybill.data.fee.toFixed(0), '33');
+
   assert.equal(validateTariffBands(DEFAULT_MPESA_TARIFFS.send_money.bands), null);
 
   // 7. Change Calculator: positive change, exact payment, insufficient payment

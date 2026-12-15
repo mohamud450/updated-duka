@@ -940,6 +940,11 @@ export const MpesaCalculatorView: React.FC<SharedCalcProps> = ({
                   ? t.mpesa.merchantFeeNote
                   : t.mpesa.customerFeeNote}
               </p>
+              {txType === 'paybill_customer' && (
+                <p className="text-xs leading-relaxed text-[#946200] dark:text-[#F6C85F]">
+                  {t.mpesa.paybillBouquetNote}
+                </p>
+              )}
             </div>
           ) : (
             <div className="rounded-xl bg-[#F7FAF8] p-5 text-sm text-[#4B6358] dark:bg-[#0D1E17] dark:text-[#9BB5A8]">
